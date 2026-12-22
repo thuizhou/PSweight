@@ -177,7 +177,7 @@ SumStat<- function(ps.formula=NULL,ps.estimate=NULL,trtgrp=NULL,Z=NULL,covM=NULL
     #fit propensity score model
     psmodel<-do.call(PSmethod,list(ps.formula = ps.formula, method=method, data=data,ncate=ncate,ps.control = ps.control))
     e.h<-psmodel$e.h
-    ps.fitObjects<-psmodel$fitObjects
+    ps.fitObjects<-psmodel$ps.fitObjects
 
     #post-trimming processing
     z<-as.numeric(data[,zname])
