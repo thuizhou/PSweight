@@ -85,7 +85,7 @@ OUTmethod<-function(out.formula=out.formula, y=y, out.method="glm", family='gaus
     if(family=='gaussian'){
       out.control$distribution <- "gaussian"
     }else if(family=='binomial'){
-      if (!"distribution" %in% out.control){
+      if (!"distribution" %in% names(out.control)){
         out.control$distribution <- "bernoulli"
       }
     }else if(family=='poisson'){

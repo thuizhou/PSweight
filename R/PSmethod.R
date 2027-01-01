@@ -119,7 +119,8 @@ PSmethod<-function(ps.formula=ps.formula, method="glm", data=data, ncate=ncate, 
 
 
 
-      e.h<-exp(fitgbm$fit)/(1+exp(fitgbm$fit))
+      # type = "response" uses the link of each distribution (adaboost is plogis(2*f))
+      e.h<-predict(fitgbm, newdata = data, type = "response", n.trees=ps.control$n.trees)
       e.h<-cbind(1-e.h,e.h)
     }else if (ncate>2){
       if ("distribution" %in% names(ps.control)) {
